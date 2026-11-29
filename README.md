@@ -30,6 +30,15 @@ Separate from the work above, one line under the Lab links to **[ApplyTrack](htt
 - **Findable:** the site has canonical links, Open Graph tags, JSON-LD (`Person`), `sitemap.xml` and `robots.txt`.
 - **Small extras:** the 404 page looks like a failed test, and the browser console greets you with a passing test run.
 
+## What changed in v16
+
+A small finishing pass (November 2026); no text or content changed. (v15, an assisted-scroll experiment, was rolled back and skipped.)
+
+- **No stranded words:** paragraphs, list items and captions use `text-wrap: pretty`, so a single word no longer ends up alone on the last line (for example in the hero on phones).
+- **Calmer "Internship" label:** the last mono, upper-case micro-label is now a quiet IBM Plex Sans pill, in line with the rest of the design.
+- **LinkedIn button:** gets a small ↗ icon that nudges on hover, like the arrows on the other buttons.
+- CSS and JS are loaded with `?v=16` so browsers pick up the new files.
+
 ## What changed in v14
 
 A content release for recruiters (November 2026): less filler, more evidence. Every claim comes from five years of work on PROLOG.

@@ -145,6 +145,8 @@ body::before {
 
 h1, h2, h3, h4, h5 { margin: 0; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: break-word; }
 p { margin: 0; }
+/* running text: no single word stranded on the last line */
+p, li, dd, figcaption { text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 dl, dd { margin: 0; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -758,8 +760,9 @@ html:not(.js) .rig__rerun { display: none; }
 @media (max-width: 479.98px) { .win__dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
 .badge-label {
-  padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 3px;
-  font: 600 .75rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+  display: inline-block; margin-left: 4px; padding: 2px 10px; vertical-align: .3em;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  font: 500 .875rem/1.4 var(--font-sans); letter-spacing: 0; color: var(--ink-2);
 }
 
 .tracks { display: grid; gap: 18px; max-width: 40rem; }
@@ -874,6 +877,7 @@ html:not(.js) .rig__rerun { display: none; }
 html:not(.js) .copy { display: none; }
 
 .contact__in { justify-self: start; }
+.contact__in:hover .ic { transform: translate(2px, -2px); }
 
 .contact__meta { display: flex; flex-wrap: wrap; gap: 16px 56px; padding-top: 24px; border-top: 1px solid var(--line); }
 .contact__meta dt { margin-bottom: 2px; font: 500 .875rem var(--font-sans); color: var(--ink-3); }
