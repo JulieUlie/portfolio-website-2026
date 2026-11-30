@@ -50,6 +50,13 @@ A content release for recruiters (November 2026): less filler, more evidence. Ev
 - **Skills:** split into what was used professionally for five years (test automation, C# / .NET, SQL and databases, analysis) and what comes from studies and the internship.
 - **Layout:** checked at 320, 375, 768, 1024, 1280 and 1920 px with no sideways scrolling; long headings wrap on narrow phones, profile cards and traits stack below 1000 px, and CSS/JS are loaded with `?v=14` so browsers pick up the new files.
 
+## Why it is built this way
+
+- **No framework, no build step:** a portfolio is mostly text. Plain HTML, CSS and JavaScript load fast, stay readable for anyone who opens the source, and will still run in ten years without updating dependencies.
+- **Dutch in the HTML, English in a dictionary:** the page works and is indexed even without JavaScript, and one file holds every translation, so the two languages cannot drift apart unnoticed.
+- **The Lab runs entirely in the browser:** the demos show test automation without a server or real company data. SQLite in WebAssembly gives a real database to break and check, at no hosting cost.
+- **Static hosting on Cloudflare Workers:** no server to maintain, free for this scale, and the same `wrangler deploy` routine as the other web apps.
+
 ## Structure
 
 ```
