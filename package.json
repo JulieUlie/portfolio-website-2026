@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-website-2026",
+  "private": true,
+  "type": "module",
+  "description": "Julie Toussaint's portfolio: plain HTML, CSS and JavaScript, tested with Playwright.",
+  "scripts": {
+    "serve": "node tests/support/serve.mjs",
+    "test": "playwright test",
+    "test:live": "node -e \"process.env.BASE_URL='https://jt.julietous.workers.dev';require('child_process').execSync('npx playwright test',{stdio:'inherit',env:process.env})\"",
+    "deploy": "cd .. && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.6"
+  }
+}

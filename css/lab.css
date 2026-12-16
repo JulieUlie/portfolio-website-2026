@@ -362,7 +362,8 @@ html.js .noscript-note { display: none; }
 .rrow__say b { font: 600 .8125rem var(--font-mono); color: var(--accent); }
 .rrow__got { display: block; font: 500 .75rem var(--font-mono); color: var(--fail); }
 .rrow .pill { margin-top: 2px; }
-.rrow.is-dim { opacity: .5; }
+/* tests outside this run: greyed by colour, not opacity, so the text keeps a 4.5:1 contrast (WCAG 1.4.3) */
+.rrow.is-dim .rrow__say, .rrow.is-dim .rrow__say b { color: var(--ink-3); font-weight: 400; }
 .rrow.is-dim > .sti { border-style: solid; border-color: var(--line-2); }
 
 /* zelf een test schrijven */

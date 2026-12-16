@@ -21,7 +21,7 @@ const EN = {
   'skip': 'Skip to content',
   'nav.label': 'Main navigation', 'nav.menu': 'Navigation menu',
   'nav.1': 'Profile', 'nav.2': 'Role', 'nav.3': 'Experience', 'nav.4': 'Skills', 'nav.5': 'Education', 'nav.6': 'Contact',
-  'lang.switch': 'Switch to Dutch',
+  'lang.switch': 'NL/EN, switch to Dutch',
   'theme.dark': 'Switch to dark theme', 'theme.light': 'Switch to light theme',
   'city': 'Antwerp, Belgium',
   'hero.lead': 'Five years on Deutsche Bahn’s warehouse and catering logistics system: end-to-end tests, the C#/.NET framework code underneath them, and test data and business-logic checks in Oracle SQL and PL/SQL.',

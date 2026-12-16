@@ -1,0 +1,11 @@
+# Wrangler publishes this folder; the test harness stays local and on GitHub only.
+.assetsignore
+.github
+.gitignore
+node_modules
+package.json
+package-lock.json
+playwright.config.ts
+playwright-report
+test-results
+tests

@@ -30,6 +30,27 @@ Separate from the work above, one line under the Lab links to **[ApplyTrack](htt
 - **Findable:** the site has canonical links, Open Graph tags, JSON-LD (`Person`), `sitemap.xml` and `robots.txt`.
 - **Small extras:** the 404 page looks like a failed test, and the browser console greets you with a passing test run.
 
+## Tests
+
+Since 16 December 2026 the site has its own Playwright suite (TypeScript): **159 tests**, run on every push by GitHub Actions (`.github/workflows/tests.yml`). Locally Playwright serves the folder with `tests/support/serve.mjs`, which copies Cloudflare's URL handling (clean `/lab/sql` addresses, `.html` redirects, a real 404). With `BASE_URL` set, the same tests run against the live site.
+
+| Project | Tests | What it covers |
+| --- | --- | --- |
+| chromium | 48 | Every page loads cleanly (title, one `h1`, images, no console errors), the 404 page and redirects, all content readable without JavaScript, language and theme switches (remembered, also on the Lab pages), the `T`/`L` shortcuts, skip link, menu links, the test-rig figure, copying the e-mail address, print layout, canonical/Open Graph/JSON-LD/sitemap/robots.txt, every internal link and file, an English text for every translatable string, and axe-core WCAG 2.2 AA scans of every page in both themes and in English |
+| firefox, webkit | 37 each | The same checks in Firefox and WebKit (Safari's engine), without the axe scans |
+| mobile | 7 | Pages, language, theme and the mobile menu (focus, Escape, closing after a choice) on a Pixel 7 |
+| lab | 17 | The three experiments end to end: the test robot with every injected bug and by hand, the unit, UI, regression and mutation tests, and the SQL lab's data-quality suite against chaos and a reset |
+| formats | 13 | Every page, the open menu, both languages and the Lab demos after a run, on the 13 most used phones, tablets and desktop screens: no sideways scrolling, nothing cut off at the edges, tap targets of at least 24 px (WCAG 2.2) |
+
+Three tests are skipped by design: copying to the clipboard can only be granted in Chromium, and Safari only tabs to links when the user turns that on.
+
+The first run found two accessibility problems, both fixed:
+
+- **Language button:** it shows "NL / EN" but its accessible name was only "Wissel naar Engels", so a voice-control user saying "click EN" got nothing (WCAG 2.5.3, label in name). The name now starts with the visible text: "NL/EN, wissel naar Engels".
+- **Test types, regression demo:** tests outside the current run were greyed out with 50% opacity, which dropped their text below a 4.5:1 contrast (WCAG 1.4.3). They are now greyed by colour, at full contrast.
+
+The test harness (`tests/`, `package.json`, `playwright.config.ts`, `node_modules`) is listed in `.assetsignore`, so Wrangler never publishes it; a test checks that.
+
 ## What changed in v16
 
 A small finishing pass (November 2026); no text or content changed. (v15, an assisted-scroll experiment, was rolled back and skipped.)
@@ -69,6 +90,9 @@ js/lab-*.js           One script per experiment (English text in window.JT_EN)
 lab/                  The three experiments
 assets/               Photo, logos, Open Graph image
 assets/icons/         Technology icons
+tests/                Playwright suite: site/, lab/, formats/, support/ (local server, fixtures)
+playwright.config.ts  Test projects and the local server
+.assetsignore         Keeps the test harness out of the published site
 ```
 
 ## Run locally
@@ -80,6 +104,15 @@ python -m http.server
 ```
 
 Then go to http://localhost:8000. The SQL lab loads sql.js from cdnjs, so it needs an internet connection.
+
+To run the tests:
+
+```bash
+npm ci
+npx playwright install chromium firefox webkit
+npx playwright test                                       # against a local copy
+BASE_URL=https://jt.julietous.workers.dev npx playwright test   # against the live site
+```
 
 ## Deployment
 

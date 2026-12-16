@@ -1,0 +1,42 @@
+// Search engines and link previews: canonical URL, Open Graph, JSON-LD, sitemap and robots.txt.
+import { test, expect, PAGES } from '../support/fixtures';
+
+const LIVE = 'https://jt.julietous.workers.dev';
+
+test.describe('Findable', () => {
+  for (const p of PAGES) {
+    test(`${p.path} has a description, a canonical URL on the live domain and a share image`, async ({ page, request }) => {
+      await page.goto(p.path);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{50,}/);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(canonical).toBe(LIVE + (p.path === '/' ? '/' : p.path));
+      const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+      expect(og).toMatch(new RegExp(`^${LIVE}/assets/[\\w-]+\\.(jpg|png)$`));
+      // the share image exists in this build (asked for on the server under test, not the live one)
+      expect((await request.get(new URL(og!).pathname)).status()).toBe(200);
+    });
+  }
+
+  test('the home page describes Julie as a Person in JSON-LD', async ({ page }) => {
+    await page.goto('/');
+    const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+    const data = JSON.parse(raw!);
+    const person = [data, ...(data['@graph'] ?? [])].find(x => x['@type'] === 'Person');
+    expect(person).toBeTruthy();
+    expect(person.name).toBe('Julie Toussaint');
+    expect(person.url).toBe(LIVE + '/');
+  });
+
+  test('every address in the sitemap is a page that answers 200', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    expect(locs.map(l => new URL(l).pathname).sort()).toEqual(PAGES.map(p => p.path).sort());
+    for (const loc of locs) expect((await request.get(new URL(loc).pathname)).status(), loc).toBe(200);
+  });
+
+  test('robots.txt allows everything and points to the sitemap', async ({ request }) => {
+    const txt = await (await request.get('/robots.txt')).text();
+    expect(txt).toContain('Allow: /');
+    expect(txt).toContain(`Sitemap: ${LIVE}/sitemap.xml`);
+  });
+});
