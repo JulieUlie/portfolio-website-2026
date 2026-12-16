@@ -77,7 +77,7 @@ const EN = {
   's2.5h': 'Test strategy',
   's2.5p': 'Wrote the test strategy on Confluence and kept it up to date for five years. Reviewed colleagues’ test work against the Definition of Done, with a concrete fix for every finding.',
   's2.5m': 'DoD reviewer · Scrum',
-  's3.k': 'Career', 's3.h': 'Experience', 's3.1d': 'Dec 2021 – present', 's3.1n': '5 years',
+  's3.k': 'Career', 's3.h': 'Experience', 's3.1d': 'Dec 2021 – Dec 2026', 's3.1n': '5 years',
   's3.1i': 'Responsible, within the PROLOG team and alongside the developers, for test automation of the warehouse and logistics system behind on-board catering on Deutsche Bahn’s long-distance trains (DB Fernverkehr). I took over an existing Ranorex framework and became its primary test automation engineer: the only one for the first six months, later joined by colleagues who wrote tests alongside their other work.',
   's3.1b1': 'Designed and built most of a Ranorex/C# framework of 33 test suites and ≈ 1,200 test cases on the base left by earlier engineers, including its shared libraries and conventions.',
   's3.1b2': 'Wrote the shared C# foundation: an Oracle data-access layer (connections, transactions, procedures, cursors), a common UI action library, an app launcher and automated reporting (PDF, CSV summaries, publishing).',
