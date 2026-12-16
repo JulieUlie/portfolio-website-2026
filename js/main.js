@@ -412,14 +412,39 @@ function initKeys() {
   });
 }
 
-// Voor wie de console opent
+// Voor wie de console opent: een korte, feitelijke voorstelling voor recruiters (geen verzonnen cijfers)
 function initConsole() {
-  const msg = lang === 'en'
-    ? ['✓ 67 checks passed · 0 failed', 'Looking for a Test Automation Engineer? Julietous@outlook.com']
-    : ['✓ 67 checks geslaagd · 0 gefaald', 'Op zoek naar een Test Automation Engineer? Julietous@outlook.com'];
-  console.log(`%c${msg[0]}%c\n${msg[1]}`,
-    'color:#22a55a;font:600 14px/1.6 ui-monospace,Consolas,monospace',
-    'color:inherit;font:400 12px/1.6 ui-monospace,Consolas,monospace');
+  const en = lang === 'en';
+  const head = en ? 'Hi, recruiter or developer 👋' : 'Hallo, recruiter of developer 👋';
+  const body = (en ? [
+    'I am Julie Toussaint, Test Automation Engineer (bachelor in Applied Computer Science).',
+    '',
+    'Five years as the main test automation engineer of PROLOG, the warehouse and catering',
+    'logistics system behind Deutsche Bahn’s long-distance trains:',
+    '  · main contributor to a Ranorex/C# framework of 33 test suites and ±1,200 test cases',
+    '  · shared C# libraries for the whole team: Oracle data layer, UI actions, reporting',
+    '  · test data and business-logic checks in Oracle SQL and PL/SQL',
+    '',
+    'This site tests itself too: 174 Playwright tests on every push.',
+    'Open to: Test Automation & QA · C# & PL/SQL Development · Antwerp · NL · EN · FR',
+  ] : [
+    'Ik ben Julie Toussaint, Test Automation Engineer (bachelor Toegepaste Informatica).',
+    '',
+    'Vijf jaar voornaamste test automation engineer van PROLOG, het warehouse- en',
+    'cateringlogistieksysteem achter de langeafstandstreinen van Deutsche Bahn:',
+    '  · hoofdbijdrager aan een Ranorex/C#-framework van 33 testsuites en ±1.200 testcases',
+    '  · gedeelde C#-bibliotheken voor het hele team: Oracle-datalaag, UI-acties, rapportering',
+    '  · testdata en businesslogica-checks in Oracle SQL en PL/SQL',
+    '',
+    'Deze site test zichzelf ook: 174 Playwright-tests bij elke push.',
+    'Open voor: Test Automation & QA · C# & PL/SQL Development · Antwerpen · NL · EN · FR',
+  ]).join('\n');
+  const mail = (en ? 'Get in touch: ' : 'Contact: ') + 'Julietous@outlook.com';
+  const mono = 'ui-monospace,Consolas,monospace';
+  console.log(`%c${head}%c\n${body}\n\n%c${mail}`,
+    `color:#3a9a1f;font:600 14px/1.7 ${mono}`,
+    `color:inherit;font:400 12px/1.6 ${mono}`,
+    `color:#2f8a9a;font:600 13px/1.6 ${mono}`);
 }
 
 // Start

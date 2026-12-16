@@ -28,7 +28,7 @@ Separate from the work above, one line under the Lab links to **[ApplyTrack](htt
 - **Keyboard shortcuts:** `T` switches the theme and `L` switches the language.
 - **Accessible:** the site uses semantic sections and labelled headings, works with `prefers-reduced-motion` and has a readable print layout. The mobile menu is usable by keyboard, links that open a new tab say so to screen readers, and the scrollable code listings and SQL results in the Lab can be scrolled with the arrow keys.
 - **Findable:** the site has canonical links, Open Graph tags, JSON-LD (`Person`), `sitemap.xml` and `robots.txt`.
-- **Small extras:** the 404 page looks like a failed test, and the browser console greets you with a passing test run.
+- **Small extras:** the 404 page looks like a failed test, and the browser console greets recruiters and developers with a short, factual introduction (in the visitor's language) and my e-mail address.
 
 ## Tests
 
@@ -60,6 +60,7 @@ A visual pass (December 2026) after feedback that the site looked AI-generated. 
 - **Flat colour instead of the blue gradient kit:** the gradient buttons with their glow, the blue background wash and the frosted-glass header are gone. The site now uses a cool paper grey, one flat petrol accent (`#1b4f5a`) and a separate leaf green (`#277310`) that is only used for passing tests, so "accent" and "test passed" no longer look alike. Buttons are a flat petrol button and an outlined ink button with near-square corners.
 - **JT monogram:** the checkmark logo and favicon are replaced by the initials "JT" in IBM Plex Sans Bold, outlined to SVG paths so they look the same without the web font.
 - **System defaults:** the language now follows the browser (Dutch for `nl-*`, English otherwise) and a hand-picked theme or language that matches the system is no longer stored. Five new tests cover this.
+- **Console message:** the made-up "67 checks passed" greeting is replaced by a short introduction with real facts from the site and my e-mail address.
 - **New share banner** (`assets/og-20261216b.jpg`) in the same style.
 - The dark theme, the Lab pages and the 404 page use the same palette; all pages pass the axe-core contrast checks in both themes.
 - CSS, JS and the favicon are loaded with `?v=17`.
