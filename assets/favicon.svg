@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#1f4fd6"/>
-  <path d="M5 9V5h4M23 5h4v4M27 23v4h-4M9 27H5v-4" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M9.5 16.5l4.2 4.2 8.8-9.4" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="32" height="32" rx="3" fill="#1b4f5a"/>
+  <!-- "JT" in IBM Plex Sans Bold, outlined to paths -->
+  <path fill="#ffffff" d="M8.55 12.05L8.55 9.97L14.73 9.97L14.73 18.41Q14.73 19.49 14.27 20.31Q13.80 21.13 12.92 21.58Q12.05 22.03 10.82 22.03L10.82 22.03Q9.07 22.03 8.11 21.11Q7.15 20.19 6.90 18.69L6.90 18.69L9.31 18.22Q9.45 18.97 9.82 19.37Q10.19 19.77 10.79 19.77L10.79 19.77Q11.35 19.77 11.75 19.41Q12.15 19.05 12.15 18.29L12.15 18.29L12.15 12.05L8.55 12.05ZM25.10 9.97L25.10 12.27L21.89 12.27L21.89 21.84L19.31 21.84L19.31 12.27L16.09 12.27L16.09 9.97L25.10 9.97Z"/>
 </svg>

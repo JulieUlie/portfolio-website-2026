@@ -24,7 +24,7 @@ Separate from the work above, one line under the Lab links to **[ApplyTrack](htt
 
 - **Full-screen hero:** on desktop screens (at least 1200 × 760 px) the hero fills the whole screen below the header. Text and test-rig figure share the same height and sit centred between the header and the facts table, which closes off the bottom edge. The block grows slightly with the screen height so less empty space is left. Smaller screens keep the normal flow.
 - **Bilingual:** Dutch is the source text in the HTML. English comes from a dictionary keyed on `data-i18n` attributes.
-- **Themes:** light and dark mode follow the system setting and can be switched by hand. Colours are CSS variables in `:root`.
+- **System defaults:** the theme follows the OS light/dark setting and the language follows the browser (Dutch for `nl-*`, English for every other language). A choice made by hand is remembered; switching back to what the system uses forgets it, so the page follows the system again. Colours are CSS variables in `:root`.
 - **Keyboard shortcuts:** `T` switches the theme and `L` switches the language.
 - **Accessible:** the site uses semantic sections and labelled headings, works with `prefers-reduced-motion` and has a readable print layout. The mobile menu is usable by keyboard, links that open a new tab say so to screen readers, and the scrollable code listings and SQL results in the Lab can be scrolled with the arrow keys.
 - **Findable:** the site has canonical links, Open Graph tags, JSON-LD (`Person`), `sitemap.xml` and `robots.txt`.
@@ -32,12 +32,12 @@ Separate from the work above, one line under the Lab links to **[ApplyTrack](htt
 
 ## Tests
 
-Since 16 December 2026 the site has its own Playwright suite (TypeScript): **159 tests**, run on every push by GitHub Actions (`.github/workflows/tests.yml`). Locally Playwright serves the folder with `tests/support/serve.mjs`, which copies Cloudflare's URL handling (clean `/lab/sql` addresses, `.html` redirects, a real 404). With `BASE_URL` set, the same tests run against the live site.
+Since 16 December 2026 the site has its own Playwright suite (TypeScript): **174 tests**, run on every push by GitHub Actions (`.github/workflows/tests.yml`). Locally Playwright serves the folder with `tests/support/serve.mjs`, which copies Cloudflare's URL handling (clean `/lab/sql` addresses, `.html` redirects, a real 404). With `BASE_URL` set, the same tests run against the live site.
 
 | Project | Tests | What it covers |
 | --- | --- | --- |
-| chromium | 48 | Every page loads cleanly (title, one `h1`, images, no console errors), the 404 page and redirects, all content readable without JavaScript, language and theme switches (remembered, also on the Lab pages), the `T`/`L` shortcuts, skip link, menu links, the test-rig figure, copying the e-mail address, print layout, canonical/Open Graph/JSON-LD/sitemap/robots.txt, every internal link and file, an English text for every translatable string, and axe-core WCAG 2.2 AA scans of every page in both themes and in English |
-| firefox, webkit | 37 each | The same checks in Firefox and WebKit (Safari's engine), without the axe scans |
+| chromium | 53 | Every page loads cleanly (title, one `h1`, images, no console errors), the 404 page and redirects, all content readable without JavaScript, language and theme switches (remembered, also on the Lab pages, and following the browser language and OS theme by default), the `T`/`L` shortcuts, skip link, menu links, the test-rig figure, copying the e-mail address, print layout, canonical/Open Graph/JSON-LD/sitemap/robots.txt, every internal link and file, an English text for every translatable string, and axe-core WCAG 2.2 AA scans of every page in both themes and in English |
+| firefox, webkit | 42 each | The same checks in Firefox and WebKit (Safari's engine), without the axe scans |
 | mobile | 7 | Pages, language, theme and the mobile menu (focus, Escape, closing after a choice) on a Pixel 7 |
 | lab | 17 | The three experiments end to end: the test robot with every injected bug and by hand, the unit, UI, regression and mutation tests, and the SQL lab's data-quality suite against chaos and a reset |
 | formats | 13 | Every page, the open menu, both languages and the Lab demos after a run, on the 13 most used phones, tablets and desktop screens: no sideways scrolling, nothing cut off at the edges, tap targets of at least 24 px (WCAG 2.2) |
@@ -52,6 +52,17 @@ The first run found two accessibility problems, both fixed:
 The Lab pages now also share the portfolio banner (1200 × 630, with a large Twitter/X card) instead of the portrait photo when a link is posted; a test checks every page for it.
 
 The test harness (`tests/`, `package.json`, `playwright.config.ts`, `node_modules`) is listed in `.assetsignore`, so Wrangler never publishes it; a test checks that.
+
+## What changed in v17
+
+A visual pass (December 2026) after feedback that the site looked AI-generated. No text or content changed.
+
+- **Flat colour instead of the blue gradient kit:** the gradient buttons with their glow, the blue background wash and the frosted-glass header are gone. The site now uses a cool paper grey, one flat petrol accent (`#1b4f5a`) and a separate leaf green (`#277310`) that is only used for passing tests, so "accent" and "test passed" no longer look alike. Buttons are a flat petrol button and an outlined ink button with near-square corners.
+- **JT monogram:** the checkmark logo and favicon are replaced by the initials "JT" in IBM Plex Sans Bold, outlined to SVG paths so they look the same without the web font.
+- **System defaults:** the language now follows the browser (Dutch for `nl-*`, English otherwise) and a hand-picked theme or language that matches the system is no longer stored. Five new tests cover this.
+- **New share banner** (`assets/og-20261216.jpg`) in the same style.
+- The dark theme, the Lab pages and the 404 page use the same palette; all pages pass the axe-core contrast checks in both themes.
+- CSS, JS and the favicon are loaded with `?v=17`.
 
 ## What changed in v16
 

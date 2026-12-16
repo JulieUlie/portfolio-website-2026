@@ -6,8 +6,19 @@ const $ = (s, c = d) => c.querySelector(s);
 const $$ = (s, c = d) => [...c.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+// store(k) reads, store(k, v) saves, store(k, null) forgets (the page then follows the system again)
 const store = (k, v) => {
-  try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; }
+  try {
+    if (v === undefined) return localStorage.getItem(k);
+    return v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+  } catch (e) { return null; }
+};
+// Default language = the browser/OS language: Dutch for nl-*, English for everything else
+// (English reads better than Dutch for a French or German visitor).
+const sysLang = () => {
+  const l = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+    .map(x => String(x).toLowerCase().slice(0, 2)).find(x => x === "nl" || x === "en");
+  return l || "en";
 };
 const safe = fn => { try { fn(); } catch (e) { console.error(e); } };
 const seen = (els, fn, opt) => {
@@ -166,7 +177,8 @@ function applyLang(l, save) {
   $$('[data-i18n-attr]').forEach(el => pairs(el).forEach(([a, k]) => el.setAttribute(a, t(k))));
   syncTheme();
   langFns.forEach(fn => safe(() => fn(l)));
-  if (save) store('jt-lang', l);
+  // a choice that matches the system is not stored, so the page keeps following the system
+  if (save) store('jt-lang', l === sysLang() ? null : l);
 }
 
 function initLang() {
@@ -178,7 +190,8 @@ function initLang() {
     if (NL[k] == null) NL[k] = el.getAttribute(a) || '';
   }));
   $('#lang-btn').addEventListener('click', () => applyLang(lang === 'en' ? 'nl' : 'en', true));
-  if (store('jt-lang') === 'en') applyLang('en');
+  const saved = store('jt-lang');
+  if ((saved === 'nl' || saved === 'en' ? saved : sysLang()) === 'en') applyLang('en');
 }
 
 // Thema
@@ -196,8 +209,14 @@ function syncTheme() {
 function initTheme() {
   $('#theme-btn').addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    store('jt-theme', next);
+    // back to what the OS uses: forget the choice, so the page follows the system setting again
+    if (next === (darkMQ.matches ? 'dark' : 'light')) {
+      delete root.dataset.theme;
+      store('jt-theme', null);
+    } else {
+      root.dataset.theme = next;
+      store('jt-theme', next);
+    }
     syncTheme();
   });
   darkMQ.addEventListener('change', syncTheme);

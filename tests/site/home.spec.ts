@@ -27,6 +27,13 @@ test.describe('Language', () => {
     await expect(nav.locator('a').first()).toHaveText('Profiel');
   });
 
+  test('a choice that matches the browser language is not stored, so the page keeps following the browser', async ({ page }) => {
+    await page.locator('#lang-btn').click();
+    expect(await page.evaluate(() => localStorage.getItem('jt-lang'))).toBe('en');
+    await page.locator('#lang-btn').click();
+    expect(await page.evaluate(() => localStorage.getItem('jt-lang'))).toBeNull();
+  });
+
   test('the English choice carries over to the Lab pages', async ({ page }) => {
     await page.locator('#lang-btn').click();
     await page.goto('/lab/sql');
@@ -48,11 +55,23 @@ test.describe('Theme', () => {
     await expect(btn).toHaveAttribute('aria-label', 'Schakel naar licht thema');
     expect(await bg()).not.toBe(light);
     const bar = await page.locator('meta[name="theme-color"]').first().getAttribute('content');
-    expect(bar).toBe('#131417');
+    expect(bar).toBe('#141615');
 
     await page.reload();
     await ready(page);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
+
+  test('switching back to the system theme forgets the choice, so a later OS change is followed again', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    const btn = page.locator('#theme-btn');
+    await btn.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await btn.click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
+    expect(await page.evaluate(() => localStorage.getItem('jt-theme'))).toBeNull();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(btn).toHaveAttribute('aria-label', 'Schakel naar licht thema');
   });
 
   test('follows the system setting when nothing was chosen', async ({ page }) => {
@@ -173,3 +192,14 @@ test('the print layout drops the header and buttons and shows every section', as
     await expect(page.locator(`#h-${id}`)).toBeVisible();
   }
 });
+
+// The default language comes from the browser/OS: Dutch for nl-*, English for everything else.
+for (const [locale, lang, first] of [['en-GB', 'en', 'Profile'], ['fr-BE', 'en', 'Profile'], ['nl-NL', 'nl', 'Profiel']] as const) {
+  test.describe(`Browser language ${locale}`, () => {
+    test.use({ locale });
+    test(`opens in ${lang === 'en' ? 'English' : 'Dutch'} when nothing was chosen`, async ({ page }) => {
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('#nav a').first()).toHaveText(first);
+    });
+  });
+}
