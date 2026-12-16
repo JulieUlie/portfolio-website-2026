@@ -11,7 +11,12 @@ test.describe('Findable', () => {
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
       expect(canonical).toBe(LIVE + (p.path === '/' ? '/' : p.path));
       const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-      expect(og).toMatch(new RegExp(`^${LIVE}/assets/[\\w-]+\\.(jpg|png)$`));
+      expect(og).toMatch(new RegExp(`^${LIVE}/assets/og-\\d{8}\\.jpg$`));
+      // every page shares the same 1200x630 banner, also as a large Twitter/X card
+      await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+      await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', og!);
       // the share image exists in this build (asked for on the server under test, not the live one)
       expect((await request.get(new URL(og!).pathname)).status()).toBe(200);
     });

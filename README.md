@@ -49,6 +49,8 @@ The first run found two accessibility problems, both fixed:
 - **Language button:** it shows "NL / EN" but its accessible name was only "Wissel naar Engels", so a voice-control user saying "click EN" got nothing (WCAG 2.5.3, label in name). The name now starts with the visible text: "NL/EN, wissel naar Engels".
 - **Test types, regression demo:** tests outside the current run were greyed out with 50% opacity, which dropped their text below a 4.5:1 contrast (WCAG 1.4.3). They are now greyed by colour, at full contrast.
 
+The Lab pages now also share the portfolio banner (1200 × 630, with a large Twitter/X card) instead of the portrait photo when a link is posted; a test checks every page for it.
+
 The test harness (`tests/`, `package.json`, `playwright.config.ts`, `node_modules`) is listed in `.assetsignore`, so Wrangler never publishes it; a test checks that.
 
 ## What changed in v16
