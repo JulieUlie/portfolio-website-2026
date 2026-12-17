@@ -143,7 +143,7 @@ const EN = {
   's6.h': 'Let’s talk.',
   's6.lead': 'Looking for someone in test automation and QA, or a C# and PL/SQL developer who builds quality in, and can prove it? Feel free to send me a message.',
   's6.copy': 'Copy', 's6.copyWhat': 'email address', 'newtab': ' (opens in a new tab)', 's6.copied': 'Copied', 's6.copyOk': 'Email address copied to the clipboard', 's6.copyFail': 'Copy failed',
-  's6.loc': 'Location', 's6.langs': 'Dutch · English · French', 's6.refs': 'References', 's6.refsV': 'On request',
+  's6.loc': 'Location', 's6.langs': 'Dutch · English · French', 's6.int': 'Interests', 's6.intV': 'Tech projects · puzzles · gaming', 's6.refs': 'References', 's6.refsV': 'On request',
   'foot.top': 'Back to top ↑',
   'foot.keys': 'Shortcuts: <kbd>T</kbd> theme · <kbd>L</kbd> language',
   'lab.n2': 'Types of testing', 'lab.how': 'How it works', 'lab.exps': 'Experiments',

@@ -64,6 +64,7 @@ A visual pass (December 2026) after feedback that the site looked AI-generated. 
 - **New share banner** (`assets/og-20261216b.jpg`) in the same style.
 - The dark theme, the Lab pages and the 404 page use the same palette; all pages pass the axe-core contrast checks in both themes.
 - CSS, JS and the favicon are loaded with `?v=17`.
+- **Interests (17 Dec 2026):** the contact details now also list my interests (tech projects, puzzles, gaming), in Dutch and English, matching CV v4. `main.js` is loaded with `?v=17d`.
 
 ## What changed in v16
 
