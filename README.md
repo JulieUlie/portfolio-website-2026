@@ -30,6 +30,10 @@ Separate from the work above, one line under the Lab links to **[ApplyTrack](htt
 - **Findable:** the site has canonical links, Open Graph tags, JSON-LD (`Person`), `sitemap.xml` and `robots.txt`.
 - **Small extras:** the 404 page looks like a failed test, and the browser console greets recruiters and developers with a short, factual introduction (in the visitor's language) and my e-mail address.
 
+## Performance (22 Dec 2026)
+
+The logo PNGs are recompressed without any pixel change, and browsers keep `/assets/*` for a day (`_headers`), so a repeat visit skips those requests.
+
 ## Tests
 
 Since 16 December 2026 the site has its own Playwright suite (TypeScript): **174 tests**, run on every push by GitHub Actions (`.github/workflows/tests.yml`). Locally Playwright serves the folder with `tests/support/serve.mjs`, which copies Cloudflare's URL handling (clean `/lab/sql` addresses, `.html` redirects, a real 404). With `BASE_URL` set, the same tests run against the live site.

@@ -1,0 +1,3 @@
+# Logos and photo; a changed one shows up within a day, or at once under a new name.
+/assets/*
+  Cache-Control: public, max-age=86400
