@@ -65,7 +65,7 @@ A visual pass (December 2026) after feedback that the site looked AI-generated. 
 - **JT monogram:** the checkmark logo and favicon are replaced by the initials "JT" in IBM Plex Sans Bold, outlined to SVG paths so they look the same without the web font.
 - **System defaults:** the language now follows the browser (Dutch for `nl-*`, English otherwise) and a hand-picked theme or language that matches the system is no longer stored. Five new tests cover this.
 - **Console message:** the made-up "67 checks passed" greeting is replaced by a short introduction with real facts from the site and my e-mail address.
-- **New share banner** (`assets/og-20261216b.jpg`) in the same style.
+- **New share banner** (`assets/og-20261216b.jpg`) in the same style. Redrawn on 26 December 2026: one picture, the name and one sentence (`assets/og-20261226b.jpg`).
 - The dark theme, the Lab pages and the 404 page use the same palette; all pages pass the axe-core contrast checks in both themes.
 - CSS, JS and the favicon are loaded with `?v=17`.
 - **Interests (17 Dec 2026):** the contact details now also list my interests (tech projects, puzzles, gaming), in Dutch and English, matching CV v4. `main.js` is loaded with `?v=17d`.
