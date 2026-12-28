@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Locally Playwright serves this folder with tests/support/serve.mjs, which copies Cloudflare's
 // URL handling (clean /lab/sql URLs, a real 404). With BASE_URL=https://jt.julietous.workers.dev
 // the same tests run against the live site.
-const PORT = 8790;
+const PORT = 8146;
 const BASE_URL = process.env.BASE_URL ?? `http://127.0.0.1:${PORT}`;
 const remote = !!process.env.BASE_URL;
 

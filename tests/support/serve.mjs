@@ -2,7 +2,7 @@
 //   html_handling "auto-trailing-slash": /lab/sql serves lab/sql.html, /lab/sql.html redirects to /lab/sql,
 //   /index.html redirects to /; not_found_handling "404-page": unknown paths get 404.html with status 404;
 //   files listed in .assetsignore are never served.
-// Usage: node tests/support/serve.mjs [port]   (default 8790)
+// Usage: node tests/support/serve.mjs [port]   (default 8146)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { join, normalize, extname, sep } from 'node:path';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const port = Number(process.argv[2] || process.env.PORT || 8790);
+const port = Number(process.argv[2] || process.env.PORT || 8146);
 const ignored = readFileSync(join(root, '.assetsignore'), 'utf8').split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#'));
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
