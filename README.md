@@ -36,7 +36,7 @@ The logo PNGs are recompressed without any pixel change, and browsers keep `/ass
 
 ## Tests
 
-Since 16 December 2026 the site has its own Playwright suite (TypeScript): **174 tests**, run on every push by GitHub Actions (`.github/workflows/tests.yml`). Locally Playwright serves the folder with `tests/support/serve.mjs`, which copies Cloudflare's URL handling (clean `/lab/sql` addresses, `.html` redirects, a real 404). With `BASE_URL` set, the same tests run against the live site.
+Since 16 December 2026 the site has its own Playwright suite (TypeScript): **177 tests**, run on every push by GitHub Actions (`.github/workflows/tests.yml`). Locally Playwright serves the folder with `tests/support/serve.mjs`, which copies Cloudflare's URL handling (clean `/lab/sql` addresses, `.html` redirects, a real 404). With `BASE_URL` set, the same tests run against the live site.
 
 | Project | Tests | What it covers |
 | --- | --- | --- |

@@ -425,7 +425,7 @@ function initConsole() {
     '  · shared C# libraries for the whole team: Oracle data layer, UI actions, reporting',
     '  · test data and business-logic checks in Oracle SQL and PL/SQL',
     '',
-    'This site tests itself too: 174 Playwright tests on every push.',
+    'This site tests itself too: 177 Playwright tests on every push.',
     'Open to: Test Automation & QA · C# & PL/SQL Development · Antwerp · NL · EN · FR',
   ] : [
     'Ik ben Julie Toussaint, Test Automation Engineer (bachelor Toegepaste Informatica).',
@@ -436,7 +436,7 @@ function initConsole() {
     '  · gedeelde C#-bibliotheken voor het hele team: Oracle-datalaag, UI-acties, rapportering',
     '  · testdata en businesslogica-checks in Oracle SQL en PL/SQL',
     '',
-    'Deze site test zichzelf ook: 174 Playwright-tests bij elke push.',
+    'Deze site test zichzelf ook: 177 Playwright-tests bij elke push.',
     'Open voor: Test Automation & QA · C# & PL/SQL Development · Antwerpen · NL · EN · FR',
   ]).join('\n');
   const mail = (en ? 'Get in touch: ' : 'Contact: ') + 'Julietous@outlook.com';

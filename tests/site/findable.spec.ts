@@ -45,3 +45,13 @@ test.describe('Findable', () => {
     expect(txt).toContain(`Sitemap: ${LIVE}/sitemap.xml`);
   });
 });
+
+test('every page has a PNG icon for the iPhone home screen', async ({ page, request }) => {
+  for (const p of PAGES) {
+    await page.goto(p.path);
+    const icon = new URL((await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'))!, page.url());
+    const res = await request.get(icon.pathname);
+    expect(res.status(), p.path).toBe(200);
+    expect(res.headers()['content-type'], p.path).toContain('image/png');
+  }
+});
