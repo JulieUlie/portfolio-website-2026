@@ -9,3 +9,4 @@ playwright.config.ts
 playwright-report
 test-results
 tests
+CLAUDE.md
